@@ -32,6 +32,9 @@ export function createRegistry(modules, report = console.error) {
   const list = ordered(modules);
   const monsters = new Map(), translations = new Map(), additions = new Map();
   const listeners = new Map(events.map(name => [name, []]));
+  /* RO-EDITOR-OVERRIDES:BEGIN editor-managed per-monster overrides */
+  const monsterOverrides = new Map();
+  /* RO-EDITOR-OVERRIDES:END */
   for (const mod of list) {
     const own = new Set();
     for (const mob of mod.monsters ?? []) {
@@ -71,6 +74,16 @@ export function createRegistry(modules, report = console.error) {
         dest.set(key, value);
       }
     }
+    /* RO-EDITOR-OVERRIDES:BEGIN editor-managed per-monster overrides */
+    for (const [target, override] of Object.entries(mod.monsterOverrides ?? {})) {
+      if (!validId(target) || !override || typeof override !== "object") throw Error(`Invalid monster override: ${target} (${mod.id})`);
+      const rows = override.drops;
+      if (rows !== undefined && (!Array.isArray(rows) || rows.some(row => !Number.isSafeInteger(row?.id) || row.id <= 0 || !Number.isFinite(row.rate) || row.rate <= 0))) throw Error(`Invalid override drops: ${target} (${mod.id})`);
+      const patch = override.patch ?? {};
+      if (typeof patch !== "object" || Array.isArray(patch)) throw Error(`Invalid override patch: ${target} (${mod.id})`);
+      monsterOverrides.set(target, { drops: rows, patch });
+    }
+    /* RO-EDITOR-OVERRIDES:END */
     for (const [name, run] of Object.entries(mod.hooks ?? {})) {
       if (!listeners.has(name) || typeof run !== "function") throw Error(`Invalid hook: ${mod.id}/${name}`);
       listeners.get(name).push({ id: mod.id, run });
@@ -124,6 +137,17 @@ export function createRegistry(modules, report = console.error) {
       registry.installMonsters(staged);
       registry.installGear(drops, equipment);
       for (const id of monsters.keys()) definitions[id] = staged[id];
+      /* RO-EDITOR-OVERRIDES:BEGIN editor-managed per-monster overrides */
+      for (const [target, override] of monsterOverrides) {
+        const def = definitions[target];
+        if (!def) throw Error(`Unknown monster override target: ${target}`);
+        if (override.drops !== undefined) {
+          for (const row of override.drops) if (!Object.hasOwn(equipment, row.id)) throw Error(`Unknown gear ID ${row.id} for ${target}`);
+          drops[target] = override.drops.map(row => ({ ...row }));
+        }
+        Object.assign(def, override.patch);
+      }
+      /* RO-EDITOR-OVERRIDES:END */
     },
     soloStage(id, stage) {
       const extra = additions.get(id);
