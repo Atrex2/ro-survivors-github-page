@@ -43,7 +43,7 @@ function grantPoll() {
           if (seen && Number.isInteger(seen.q)) chosen = seen.q;
           else { chosen = rollQuality(QUALITY_WEIGHTS[item.itemId]); marks[lootKey] = { q: chosen, at: now }; marksChanged = true; }
         }
-        if (chosen !== undefined && (item.quality !== chosen || item.ilvl !== 72 || item.tier !== 4)) {
+        if (chosen !== undefined && (item.quality !== chosen || item.ilvl !== 72 || (item.tier !== undefined && item.tier !== 4))) {
           item.quality = chosen; item.ilvl = 72; delete item.tier; item.affixes = []; item.isNew = true;
           if (!Array.isArray(item.cards)) item.cards = [];
           acctChanged = true;
@@ -68,7 +68,7 @@ function grantPoll() {
           const markId = prefix + ch.id + ":" + starter.gearId + ":" + starter.quality;
           const existing = account.inventory.find(it => it && it.uid === uid);
           if (existing) {
-            if (existing.quality !== starter.quality || existing.ilvl !== 72 || existing.tier !== 4) {
+            if (existing.quality !== starter.quality || existing.ilvl !== 72 || (existing.tier !== undefined && existing.tier !== 4)) {
               existing.quality = starter.quality; existing.ilvl = 72; delete existing.tier; existing.affixes = []; existing.isNew = true;
               if (!Array.isArray(existing.cards)) existing.cards = [];
               acctChanged = true;
