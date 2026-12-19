@@ -1,27 +1,29 @@
 // 由 RO 倖存者參數編輯器產生；再次套用會更新這個檔案。
-// RO_SURVIVOR_EDITOR_CONFIG: {"baseMonster":"fabre","name":"寶藏綠棉蟲","monsterId":"my_fabre","sprite":"fabre","sourceMonster":"fabre","copySource":false,"level":2,"hp":35,"speed":60,"damage":4,"exp":919,"radius":13,"scale":100,"gearChance":0,"drops":[{"id":1502,"rate":80}],"waves":[{"stage":"prontera","wave":1}]}
+// RO_SURVIVOR_EDITOR_CONFIG: {"baseMonster":"chonchon","name":"寶藏蒼蠅","monsterId":"my_chonchon","sprite":"chonchon","sourceMonster":"chonchon","copySource":false,"level":1,"hp":30,"speed":115,"damage":4,"exp":844,"radius":12,"scale":100,"gearChance":100,"drops":[{"id":1234,"rate":2000}],"waves":[{"stage":"prontera","wave":1},{"stage":"prontera","wave":2}]}
 export const myLoot = {
   id: "my-loot",
   apiVersion: 1,
   monsters: [
     {
-      id: "my_fabre",
-      sprite: "fabre",
-      name: "寶藏綠棉蟲",
-      level: 2,
-      hp: 35,
-      speed: 60,
+      id: "my_chonchon",
+      sprite: "chonchon",
+      name: "寶藏蒼蠅",
+      level: 1,
+      hp: 30,
+      speed: 115,
       damage: 4,
-      exp: 919,
-      radius: 13,
+      exp: 844,
+      radius: 12,
+      gearRollChance: 1,
     },
   ],
   gearDrops: {
-    my_fabre: [
-      { id: 1502, rate: 80 }, // 木錘
+    my_chonchon: [
+      { id: 1234, rate: 2000 }, // 月靈短劍
     ],
   },
   soloWaves: [
-    { stage: "prontera", wave: 0, monster: "my_fabre" },
+    { stage: "prontera", wave: 0, monster: "my_chonchon" },
+    { stage: "prontera", wave: 1, monster: "my_chonchon" },
   ],
 };
