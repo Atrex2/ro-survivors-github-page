@@ -1,11 +1,12 @@
 // 由 RO 倖存者參數編輯器產生；再次套用會更新這個檔案。
-// RO_SURVIVOR_EDITOR_CONFIG: {"baseMonster":"lunatic","name":"寶藏瘋兔","monsterId":"my_lunatic","sprite":"lunatic","sourceMonster":"lunatic","copySource":false,"level":1,"hp":25,"speed":85,"damage":3,"exp":2000,"radius":12,"scale":100,"gearChance":100,"bossMode":true,"lootRolls":20,"allWaves":true,"starterEnabled":true,"starterGearId":1228,"starterQuality":5,"starterItems":[{"id":1228,"quality":5},{"id":1222,"quality":5},{"id":2679,"quality":5},{"id":2678,"quality":5},{"id":2410,"quality":5},{"id":2406,"quality":5},{"id":2511,"quality":5},{"id":2509,"quality":5},{"id":2505,"quality":5},{"id":2268,"quality":5}],"protectAutoSell":true,"drops":[{"id":2337,"rate":2000,"quality":5},{"id":5038,"rate":2000,"quality":5}],"cards":[{"id":4147,"chance":100,"count":1},{"id":4524,"chance":100,"count":1},{"id":4324,"chance":100,"count":1},{"id":300297,"chance":100,"count":1},{"id":4525,"chance":100,"count":1},{"id":4318,"chance":100,"count":1},{"id":4128,"chance":100,"count":1},{"id":4146,"chance":100,"count":1},{"id":4243,"chance":100,"count":1}],"waves":[{"stage":"prontera","wave":1},{"stage":"prontera","wave":2},{"stage":"prontera","wave":3},{"stage":"prontera","wave":4},{"stage":"prontera","wave":5},{"stage":"prontera","wave":6},{"stage":"prontera","wave":7},{"stage":"sewer","wave":1},{"stage":"sewer","wave":2},{"stage":"sewer","wave":3},{"stage":"sewer","wave":4},{"stage":"sewer","wave":5},{"stage":"sunken","wave":1},{"stage":"sunken","wave":2},{"stage":"sunken","wave":3},{"stage":"sunken","wave":4},{"stage":"sunken","wave":5},{"stage":"byalan","wave":1},{"stage":"byalan","wave":2},{"stage":"byalan","wave":3},{"stage":"byalan","wave":4},{"stage":"byalan","wave":5},{"stage":"byalan","wave":6},{"stage":"payon","wave":1},{"stage":"payon","wave":2},{"stage":"payon","wave":3},{"stage":"payon","wave":4},{"stage":"payon","wave":5},{"stage":"payon","wave":6},{"stage":"payon","wave":7},{"stage":"payon_cave","wave":1},{"stage":"payon_cave","wave":2},{"stage":"payon_cave","wave":3},{"stage":"payon_cave","wave":4},{"stage":"payon_cave","wave":5},{"stage":"payon_cave","wave":6},{"stage":"louyang","wave":1},{"stage":"louyang","wave":2},{"stage":"louyang","wave":3},{"stage":"louyang","wave":4},{"stage":"louyang","wave":5},{"stage":"louyang","wave":6},{"stage":"geffen","wave":1},{"stage":"geffen","wave":2},{"stage":"geffen","wave":3},{"stage":"geffen","wave":4},{"stage":"geffen","wave":5},{"stage":"geffen","wave":6},{"stage":"goblin_camp","wave":1},{"stage":"goblin_camp","wave":2},{"stage":"goblin_camp","wave":3},{"stage":"goblin_camp","wave":4},{"stage":"goblin_camp","wave":5},{"stage":"goblin_camp","wave":6},{"stage":"goblin_throne","wave":1},{"stage":"goblin_throne","wave":2},{"stage":"goblin_throne","wave":3},{"stage":"goblin_throne","wave":4},{"stage":"pyramid","wave":1},{"stage":"pyramid","wave":2},{"stage":"pyramid","wave":3},{"stage":"pyramid","wave":4},{"stage":"pyramid","wave":5},{"stage":"pyramid","wave":6},{"stage":"pyramid","wave":7},{"stage":"orc_village","wave":1},{"stage":"orc_village","wave":2},{"stage":"orc_village","wave":3},{"stage":"orc_village","wave":4},{"stage":"orc_village","wave":5},{"stage":"orc_village","wave":6},{"stage":"orc_village","wave":7},{"stage":"labyrinth","wave":1},{"stage":"labyrinth","wave":2},{"stage":"labyrinth","wave":3},{"stage":"labyrinth","wave":4},{"stage":"labyrinth","wave":5},{"stage":"labyrinth","wave":6},{"stage":"labyrinth","wave":7},{"stage":"glast_heim","wave":1},{"stage":"glast_heim","wave":2},{"stage":"glast_heim","wave":3},{"stage":"glast_heim","wave":4},{"stage":"glast_heim","wave":5},{"stage":"glast_heim","wave":6},{"stage":"glast_heim","wave":7},{"stage":"geffen_dungeon","wave":1},{"stage":"geffen_dungeon","wave":2},{"stage":"geffen_dungeon","wave":3},{"stage":"geffen_dungeon","wave":4},{"stage":"geffen_dungeon","wave":5},{"stage":"clock_tower","wave":1},{"stage":"clock_tower","wave":2},{"stage":"clock_tower","wave":3},{"stage":"clock_tower","wave":4},{"stage":"clock_tower","wave":5},{"stage":"biolab_b1","wave":1},{"stage":"biolab_b1","wave":2},{"stage":"biolab_b1","wave":3},{"stage":"biolab_b1","wave":4},{"stage":"biolab_b1","wave":5},{"stage":"biolab_b1","wave":6},{"stage":"xmas","wave":1},{"stage":"xmas","wave":2},{"stage":"xmas","wave":3},{"stage":"xmas","wave":4},{"stage":"xmas","wave":5},{"stage":"xmas","wave":6},{"stage":"xmas","wave":7}]}
-const QUALITY_BY_GEAR = {"2337":5,"5038":5};
-const QUALITY_WEIGHTS = {};
-const CARD_DROPS = [{"id":4147,"chance":100,"count":1},{"id":4524,"chance":100,"count":1},{"id":4324,"chance":100,"count":1},{"id":300297,"chance":100,"count":1},{"id":4525,"chance":100,"count":1},{"id":4318,"chance":100,"count":1},{"id":4128,"chance":100,"count":1},{"id":4146,"chance":100,"count":1},{"id":4243,"chance":100,"count":1}];
+// 每隻怪物一份獨立設定：monsterOverrides 覆寫該怪物本身的掉落表與素質，
+// 需要 extensions/registry.js 的 RO-EDITOR-OVERRIDES 修補（編輯器套用時一併寫入）。
+// RO_SURVIVOR_EDITOR_CONFIG: {"version":2,"baseMonster":"poring","profiles":{"lunatic":{"level":1,"hp":25,"speed":85,"damage":3,"exp":2000,"radius":12,"scale":100,"gearChance":100,"bossMode":true,"lootRolls":20,"drops":[{"id":2337,"rate":2000,"quality":5},{"id":5038,"rate":2000,"quality":5}],"cards":[{"id":4147,"chance":100,"count":1},{"id":4524,"chance":100,"count":1},{"id":4324,"chance":100,"count":1},{"id":300297,"chance":100,"count":1},{"id":4525,"chance":100,"count":1},{"id":4318,"chance":100,"count":1},{"id":4128,"chance":100,"count":1},{"id":4146,"chance":100,"count":1},{"id":4243,"chance":100,"count":1}]},"poring":{"level":1,"hp":30,"speed":0,"damage":3,"exp":2000,"radius":14,"scale":100,"gearChance":100,"bossMode":true,"lootRolls":20,"drops":[{"id":2629,"rate":1000,"quality":5},{"id":2620,"rate":1000,"quality":5},{"id":2410,"rate":1000,"quality":5},{"id":2406,"rate":1000,"quality":5}],"cards":[]}},"starterEnabled":true,"starterItems":[{"id":1228,"quality":5},{"id":1222,"quality":5},{"id":2679,"quality":5},{"id":2678,"quality":5},{"id":2410,"quality":5},{"id":2406,"quality":5},{"id":2511,"quality":5},{"id":2509,"quality":5},{"id":2505,"quality":5},{"id":2268,"quality":5}],"protectAutoSell":true}
+const QUALITY_BY_SRC = {"lunatic":{"2337":5,"5038":5},"poring":{"2406":5,"2410":5,"2620":5,"2629":5}};
+const QUALITY_WEIGHTS_BY_SRC = {};
+const CARD_DROPS_BY_SRC = {"lunatic":[{"id":4147,"chance":100,"count":1},{"id":4524,"chance":100,"count":1},{"id":4324,"chance":100,"count":1},{"id":300297,"chance":100,"count":1},{"id":4525,"chance":100,"count":1},{"id":4318,"chance":100,"count":1},{"id":4128,"chance":100,"count":1},{"id":4146,"chance":100,"count":1},{"id":4243,"chance":100,"count":1}]};
 const STARTERS = [{"gearId":1228,"quality":5,"slot":"weapon"},{"gearId":1222,"quality":5,"slot":"weapon"},{"gearId":2679,"quality":5,"slot":"acc"},{"gearId":2678,"quality":5,"slot":"acc"},{"gearId":2410,"quality":5,"slot":"shoes"},{"gearId":2406,"quality":5,"slot":"shoes"},{"gearId":2511,"quality":5,"slot":"garment"},{"gearId":2509,"quality":5,"slot":"garment"},{"gearId":2505,"quality":5,"slot":"garment"},{"gearId":2268,"quality":5,"slot":"head_low"}];
 const PROTECT_AUTO_SELL = true;
-const MONSTER_ID = "my_lunatic";
 function rollQuality(weights) {
   const total = weights.reduce((a, b) => a + (Number(b) || 0), 0);
   if (!(total > 0)) return 5;
@@ -15,6 +16,8 @@ function rollQuality(weights) {
 }
 function grantPoll() {
   try {
+    const cc = document.getElementById("charcreate");
+    if (cc && !cc.classList.contains("hidden")) return;
     if (PROTECT_AUTO_SELL) { try { localStorage.removeItem("ro-survivors:battle-auto-sell"); } catch (e) {} }
     const CHAR_KEY = "ro-survivors.characters.v1";
     const ACCT_KEY = "ro-survivors.account.v1";
@@ -32,16 +35,21 @@ function grantPoll() {
       if (!Array.isArray(characters) || !account || !Array.isArray(account.inventory)) continue;
       if (!account.cards || typeof account.cards !== "object") account.cards = {};
       let acctChanged = false, charChanged = false;
-      const baselineKey = "card-baseline:" + prefix + MONSTER_ID;
-      const hasBaseline = !!marks[baselineKey];
+      const baselineFor = {};
       for (const item of account.inventory) {
-        if (!item || item.src !== MONSTER_ID) continue;
+        if (!item || !item.src) continue;
+        const src = item.src;
+        const qMap = QUALITY_BY_SRC[src];
+        const wMap = QUALITY_WEIGHTS_BY_SRC[src];
+        const cardList = CARD_DROPS_BY_SRC[src];
+        if (!qMap && !wMap && !cardList) continue;
+        if (!(src in baselineFor)) baselineFor[src] = !!marks["card-baseline:" + prefix + src];
         const lootKey = "loot:" + prefix + item.uid;
         const seen = marks[lootKey];
-        let chosen = QUALITY_BY_GEAR[item.itemId];
-        if (chosen === undefined && QUALITY_WEIGHTS[item.itemId]) {
+        let chosen = qMap ? qMap[item.itemId] : undefined;
+        if (chosen === undefined && wMap && wMap[item.itemId]) {
           if (seen && Number.isInteger(seen.q)) chosen = seen.q;
-          else { chosen = rollQuality(QUALITY_WEIGHTS[item.itemId]); marks[lootKey] = { q: chosen, at: now }; marksChanged = true; }
+          else { chosen = rollQuality(wMap[item.itemId]); marks[lootKey] = { q: chosen, at: now }; marksChanged = true; }
         }
         if (chosen !== undefined && (item.quality !== chosen || item.ilvl !== 72 || (item.tier !== undefined && item.tier !== 4))) {
           item.quality = chosen; item.ilvl = 72; delete item.tier; item.affixes = []; item.isNew = true;
@@ -50,8 +58,8 @@ function grantPoll() {
         }
         if (!seen) {
           if (!marks[lootKey]) { marks[lootKey] = { q: Number.isInteger(chosen) ? chosen : null, at: now }; marksChanged = true; }
-          if (hasBaseline && CARD_DROPS.length) {
-            for (const card of CARD_DROPS) {
+          if (baselineFor[src] && cardList && cardList.length) {
+            for (const card of cardList) {
               if (Math.random() * 100 < card.chance) {
                 account.cards[card.id] = (account.cards[card.id] || 0) + card.count;
                 acctChanged = true;
@@ -60,7 +68,10 @@ function grantPoll() {
           }
         }
       }
-      if (!hasBaseline) { marks[baselineKey] = now; marksChanged = true; }
+      for (const src of Object.keys(baselineFor)) {
+        const baselineKey = "card-baseline:" + prefix + src;
+        if (!marks[baselineKey]) { marks[baselineKey] = now; marksChanged = true; }
+      }
       for (const starter of STARTERS) {
         for (const ch of characters) {
           if (!ch || !ch.id) continue;
@@ -104,149 +115,15 @@ function startGrantPoll() {
 export const myLoot = {
   id: "my-loot",
   apiVersion: 1,
-  monsters: [
-    {
-      id: "my_lunatic",
-      sprite: "lunatic",
-      name: "寶藏瘋兔",
-      level: 1,
-      hp: 25,
-      speed: 85,
-      damage: 3,
-      exp: 2000,
-      radius: 12,
-      gearRollChance: 1,
-      lootRolls: 20,
-    },
-  ],
-  gearDrops: {
-    my_lunatic: [
-      { id: 2337, rate: 2000, quality: 5 }, // 忍服 血櫻（聖物）
-      { id: 5038, rate: 2000, quality: 5 }, // 小惡魔帽（聖物）
-    ],
+  monsterOverrides: {
+    // 瘋兔：必掉判定 100%×20 次，裝備 忍服 血櫻（聖物）、小惡魔帽（聖物），卡片 巴風特卡片 100%、大腳龍蝦卡片 100%、卡崙卡片 100%、哥布靈王卡片 100%、魔鬼大烏賊卡片 100%、冰暴騎士卡片 100%、黃金蟲卡片 100%、蟻后卡片 100%、安東尼奧卡片 100%
+    "lunatic": {"drops":[{"id":2337,"rate":2000},{"id":5038,"rate":2000}],"patch":{"exp":2000,"boss":"mini","gearRollChance":1,"lootRolls":20}},
+    // 波利：必掉判定 100%×20 次，裝備 雷神腰帶（聖物）、怪盜戒指（聖物）、史雷普尼爾之靴（聖物）、戰士長靴（聖物）
+    "poring": {"drops":[{"id":2629,"rate":1000},{"id":2620,"rate":1000},{"id":2410,"rate":1000},{"id":2406,"rate":1000}],"patch":{"speed":0,"exp":2000,"boss":"mini","gearRollChance":1,"lootRolls":20}},
   },
-  soloWaves: [
-    { stage: "prontera", wave: 0, monster: "my_lunatic" },
-    { stage: "prontera", wave: 1, monster: "my_lunatic" },
-    { stage: "prontera", wave: 2, monster: "my_lunatic" },
-    { stage: "prontera", wave: 3, monster: "my_lunatic" },
-    { stage: "prontera", wave: 4, monster: "my_lunatic" },
-    { stage: "prontera", wave: 5, monster: "my_lunatic" },
-    { stage: "prontera", wave: 6, monster: "my_lunatic" },
-    { stage: "sewer", wave: 0, monster: "my_lunatic" },
-    { stage: "sewer", wave: 1, monster: "my_lunatic" },
-    { stage: "sewer", wave: 2, monster: "my_lunatic" },
-    { stage: "sewer", wave: 3, monster: "my_lunatic" },
-    { stage: "sewer", wave: 4, monster: "my_lunatic" },
-    { stage: "sunken", wave: 0, monster: "my_lunatic" },
-    { stage: "sunken", wave: 1, monster: "my_lunatic" },
-    { stage: "sunken", wave: 2, monster: "my_lunatic" },
-    { stage: "sunken", wave: 3, monster: "my_lunatic" },
-    { stage: "sunken", wave: 4, monster: "my_lunatic" },
-    { stage: "byalan", wave: 0, monster: "my_lunatic" },
-    { stage: "byalan", wave: 1, monster: "my_lunatic" },
-    { stage: "byalan", wave: 2, monster: "my_lunatic" },
-    { stage: "byalan", wave: 3, monster: "my_lunatic" },
-    { stage: "byalan", wave: 4, monster: "my_lunatic" },
-    { stage: "byalan", wave: 5, monster: "my_lunatic" },
-    { stage: "payon", wave: 0, monster: "my_lunatic" },
-    { stage: "payon", wave: 1, monster: "my_lunatic" },
-    { stage: "payon", wave: 2, monster: "my_lunatic" },
-    { stage: "payon", wave: 3, monster: "my_lunatic" },
-    { stage: "payon", wave: 4, monster: "my_lunatic" },
-    { stage: "payon", wave: 5, monster: "my_lunatic" },
-    { stage: "payon", wave: 6, monster: "my_lunatic" },
-    { stage: "payon_cave", wave: 0, monster: "my_lunatic" },
-    { stage: "payon_cave", wave: 1, monster: "my_lunatic" },
-    { stage: "payon_cave", wave: 2, monster: "my_lunatic" },
-    { stage: "payon_cave", wave: 3, monster: "my_lunatic" },
-    { stage: "payon_cave", wave: 4, monster: "my_lunatic" },
-    { stage: "payon_cave", wave: 5, monster: "my_lunatic" },
-    { stage: "louyang", wave: 0, monster: "my_lunatic" },
-    { stage: "louyang", wave: 1, monster: "my_lunatic" },
-    { stage: "louyang", wave: 2, monster: "my_lunatic" },
-    { stage: "louyang", wave: 3, monster: "my_lunatic" },
-    { stage: "louyang", wave: 4, monster: "my_lunatic" },
-    { stage: "louyang", wave: 5, monster: "my_lunatic" },
-    { stage: "geffen", wave: 0, monster: "my_lunatic" },
-    { stage: "geffen", wave: 1, monster: "my_lunatic" },
-    { stage: "geffen", wave: 2, monster: "my_lunatic" },
-    { stage: "geffen", wave: 3, monster: "my_lunatic" },
-    { stage: "geffen", wave: 4, monster: "my_lunatic" },
-    { stage: "geffen", wave: 5, monster: "my_lunatic" },
-    { stage: "goblin_camp", wave: 0, monster: "my_lunatic" },
-    { stage: "goblin_camp", wave: 1, monster: "my_lunatic" },
-    { stage: "goblin_camp", wave: 2, monster: "my_lunatic" },
-    { stage: "goblin_camp", wave: 3, monster: "my_lunatic" },
-    { stage: "goblin_camp", wave: 4, monster: "my_lunatic" },
-    { stage: "goblin_camp", wave: 5, monster: "my_lunatic" },
-    { stage: "goblin_throne", wave: 0, monster: "my_lunatic" },
-    { stage: "goblin_throne", wave: 1, monster: "my_lunatic" },
-    { stage: "goblin_throne", wave: 2, monster: "my_lunatic" },
-    { stage: "goblin_throne", wave: 3, monster: "my_lunatic" },
-    { stage: "pyramid", wave: 0, monster: "my_lunatic" },
-    { stage: "pyramid", wave: 1, monster: "my_lunatic" },
-    { stage: "pyramid", wave: 2, monster: "my_lunatic" },
-    { stage: "pyramid", wave: 3, monster: "my_lunatic" },
-    { stage: "pyramid", wave: 4, monster: "my_lunatic" },
-    { stage: "pyramid", wave: 5, monster: "my_lunatic" },
-    { stage: "pyramid", wave: 6, monster: "my_lunatic" },
-    { stage: "orc_village", wave: 0, monster: "my_lunatic" },
-    { stage: "orc_village", wave: 1, monster: "my_lunatic" },
-    { stage: "orc_village", wave: 2, monster: "my_lunatic" },
-    { stage: "orc_village", wave: 3, monster: "my_lunatic" },
-    { stage: "orc_village", wave: 4, monster: "my_lunatic" },
-    { stage: "orc_village", wave: 5, monster: "my_lunatic" },
-    { stage: "orc_village", wave: 6, monster: "my_lunatic" },
-    { stage: "labyrinth", wave: 0, monster: "my_lunatic" },
-    { stage: "labyrinth", wave: 1, monster: "my_lunatic" },
-    { stage: "labyrinth", wave: 2, monster: "my_lunatic" },
-    { stage: "labyrinth", wave: 3, monster: "my_lunatic" },
-    { stage: "labyrinth", wave: 4, monster: "my_lunatic" },
-    { stage: "labyrinth", wave: 5, monster: "my_lunatic" },
-    { stage: "labyrinth", wave: 6, monster: "my_lunatic" },
-    { stage: "glast_heim", wave: 0, monster: "my_lunatic" },
-    { stage: "glast_heim", wave: 1, monster: "my_lunatic" },
-    { stage: "glast_heim", wave: 2, monster: "my_lunatic" },
-    { stage: "glast_heim", wave: 3, monster: "my_lunatic" },
-    { stage: "glast_heim", wave: 4, monster: "my_lunatic" },
-    { stage: "glast_heim", wave: 5, monster: "my_lunatic" },
-    { stage: "glast_heim", wave: 6, monster: "my_lunatic" },
-    { stage: "geffen_dungeon", wave: 0, monster: "my_lunatic" },
-    { stage: "geffen_dungeon", wave: 1, monster: "my_lunatic" },
-    { stage: "geffen_dungeon", wave: 2, monster: "my_lunatic" },
-    { stage: "geffen_dungeon", wave: 3, monster: "my_lunatic" },
-    { stage: "geffen_dungeon", wave: 4, monster: "my_lunatic" },
-    { stage: "clock_tower", wave: 0, monster: "my_lunatic" },
-    { stage: "clock_tower", wave: 1, monster: "my_lunatic" },
-    { stage: "clock_tower", wave: 2, monster: "my_lunatic" },
-    { stage: "clock_tower", wave: 3, monster: "my_lunatic" },
-    { stage: "clock_tower", wave: 4, monster: "my_lunatic" },
-    { stage: "biolab_b1", wave: 0, monster: "my_lunatic" },
-    { stage: "biolab_b1", wave: 1, monster: "my_lunatic" },
-    { stage: "biolab_b1", wave: 2, monster: "my_lunatic" },
-    { stage: "biolab_b1", wave: 3, monster: "my_lunatic" },
-    { stage: "biolab_b1", wave: 4, monster: "my_lunatic" },
-    { stage: "biolab_b1", wave: 5, monster: "my_lunatic" },
-    { stage: "xmas", wave: 0, monster: "my_lunatic" },
-    { stage: "xmas", wave: 1, monster: "my_lunatic" },
-    { stage: "xmas", wave: 2, monster: "my_lunatic" },
-    { stage: "xmas", wave: 3, monster: "my_lunatic" },
-    { stage: "xmas", wave: 4, monster: "my_lunatic" },
-    { stage: "xmas", wave: 5, monster: "my_lunatic" },
-    { stage: "xmas", wave: 6, monster: "my_lunatic" },
-  ],
   hooks: {
     ready: function () { return startGrantPoll(); },
     town: function () { return startGrantPoll(); },
-    battle: function () {
-      var mob = myLoot.monsters[0];
-      mob.boss = "mvp";
-      var stop = startGrantPoll();
-      return function () {
-        stop(); grantPoll();
-        delete mob.boss;
-      };
-    },
+    battle: function () { var stop = startGrantPoll(); return function () { stop(); grantPoll(); }; },
   },
 };
