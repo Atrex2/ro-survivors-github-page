@@ -32,6 +32,9 @@ export function createRegistry(modules, report = console.error) {
   const list = ordered(modules);
   const monsters = new Map(), translations = new Map(), additions = new Map();
   const listeners = new Map(events.map(name => [name, []]));
+  /* RO-EDITOR-OVERRIDES:BEGIN readonly-safe v2 editor-managed per-monster overrides */
+  const monsterOverrides = new Map();
+  /* RO-EDITOR-OVERRIDES:END */
   for (const mod of list) {
     const own = new Set();
     for (const mob of mod.monsters ?? []) {
@@ -71,6 +74,16 @@ export function createRegistry(modules, report = console.error) {
         dest.set(key, value);
       }
     }
+    /* RO-EDITOR-OVERRIDES:BEGIN readonly-safe v2 editor-managed per-monster overrides */
+    for (const [target, override] of Object.entries(mod.monsterOverrides ?? {})) {
+      if (!validId(target) || !override || typeof override !== "object") continue;
+      const rows = Array.isArray(override.drops)
+        ? override.drops.filter(row => Number.isSafeInteger(row?.id) && row.id > 0 && Number.isFinite(row.rate) && row.rate > 0)
+        : undefined;
+      const patch = override.patch && typeof override.patch === "object" && !Array.isArray(override.patch) ? override.patch : {};
+      monsterOverrides.set(target, { drops: rows, patch });
+    }
+    /* RO-EDITOR-OVERRIDES:END */
     for (const [name, run] of Object.entries(mod.hooks ?? {})) {
       if (!listeners.has(name) || typeof run !== "function") throw Error(`Invalid hook: ${mod.id}/${name}`);
       listeners.get(name).push({ id: mod.id, run });
@@ -124,6 +137,17 @@ export function createRegistry(modules, report = console.error) {
       registry.installMonsters(staged);
       registry.installGear(drops, equipment);
       for (const id of monsters.keys()) definitions[id] = staged[id];
+      /* RO-EDITOR-OVERRIDES:BEGIN readonly-safe v2 editor-managed per-monster overrides */
+      for (const [target, override] of monsterOverrides) {
+        const def = definitions[target];
+        if (!def) continue;
+        if (override.drops !== undefined) {
+          try { drops[target] = override.drops.filter(row => Object.hasOwn(equipment, row.id)).map(row => ({ ...row })); } catch (e) {}
+        }
+        try { Object.assign(def, override.patch); }
+        catch (e) { try { definitions[target] = { ...def, ...override.patch }; } catch (e2) {} }
+      }
+      /* RO-EDITOR-OVERRIDES:END */
     },
     soloStage(id, stage) {
       const extra = additions.get(id);
